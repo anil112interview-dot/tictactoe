@@ -1,0 +1,117 @@
+/* Modern UI Enhancements */
+:root {
+  --primary-color: #2563eb; /* blue */
+  --primary-color-dark: #1e40af; /* darker blue for hover */
+  --border-color: #d1d5db;
+  --bg-color: #f9fafb;
+  --text-color: #111827;
+  --cell-size: 80px; /* responsive later */
+  --cell-font: 2rem;
+  --shadow: rgba(0, 0, 0, 0.1) 0 4px 6px;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Centered container for modern look */
+.container {
+  max-width: 420px;
+  width: 100%;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+header, footer {
+  text-align: center;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Board Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--cell-size));
+  grid-template-rows: repeat(3, var(--cell-size));
+  gap: 4px;
+  background: var(--border-color);
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  font-size: var(--cell-font);
+  font-weight: 600;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.cell:hover {
+  background: #f0f4ff;
+}
+
+.cell:active {
+  transform: scale(0.95);
+}
+
+.cell:focus {
+  outline: 3px solid var(--primary-color);
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+#reset {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#reset:hover {
+  background-color: var(--primary-color-dark);
+}
+
+/* Responsive scaling */
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 65px;
+    --cell-font: 1.5rem;
+  }
+}
